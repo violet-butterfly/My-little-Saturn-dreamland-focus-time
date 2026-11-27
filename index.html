@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241044">
+<meta name="description" content="لوحة آلاء لتنظيم الدراسة والاستعداد للشهادة الإعدادية">
+<link rel="manifest" href="manifest.json">
+<title>FINAL EXAMINATION 2027</title>
+<style>
+:root{--bg:#10091d;--panel:#1d1230;--panel2:#281942;--line:#493361;--violet:#8d5cff;--lilac:#c8a9ff;--text:#f7f1ff;--muted:#b7a9c9;--green:#73d6a0;--gold:#f2ca78;--red:#ff8f9b;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#44266b 0,transparent 36%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#a77aff,#5125a0);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #6b3db755}
+h1{font-size:clamp(18px,4vw,25px);margin:0;letter-spacing:.3px} .sub{font-size:12px;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--lilac);font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}nav button{white-space:nowrap;background:#211532;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 14px}nav button.active{background:var(--violet);color:white;border-color:var(--violet)}
+.panel{background:linear-gradient(160deg,#26183a,#1a102a);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 10px 30px #0002}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 9px;color:var(--lilac)}
+.muted{color:var(--muted);font-size:13px}.big{font-size:34px;font-weight:800;letter-spacing:-1px}.progress{height:10px;border-radius:99px;background:#10091d;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#7040d5,#c5a5ff);border-radius:99px;transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.subject{padding:13px;border:1px solid var(--line);border-radius:15px;margin:10px 0;background:#170e25}
+.subject-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.score{color:var(--lilac);font-weight:750}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+label.check{font-size:13px;color:#e8ddf5;display:flex;align-items:center;gap:7px;background:#25183a;padding:8px;border-radius:10px}
+input[type=checkbox]{accent-color:#a77aff;width:17px;height:17px}
+input,select,textarea{width:100%;background:#130c20;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--lilac)}textarea{min-height:84px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--violet);color:white;font-weight:650}.btn.secondary{background:#35234d;border:1px solid var(--line)}.btn.danger{background:#572536;border:1px solid #874051}.btn.small{font-size:12px;padding:7px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}
+.stat{background:#170e25;border:1px solid var(--line);padding:13px;border-radius:15px}.stat b{font-size:23px;display:block}.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #73549b;background:#302047;color:#e2d0ff;border-radius:999px;padding:7px 10px;margin:4px;font-size:12px}
+.event{padding:10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.event:last-child{border:0}
+.timer{text-align:center;padding:20px}.clock{font-size:clamp(46px,12vw,70px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px}.timer-ring{width:210px;height:210px;border-radius:50%;border:8px solid #493361;margin:12px auto;display:grid;place-items:center;box-shadow:inset 0 0 30px #8d5cff18}
+.hidden{display:none!important}.tab{display:none}.tab.active{display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eee5ff;color:#241044;padding:10px 16px;border-radius:999px;box-shadow:0 8px 30px #0006;z-index:5;font-size:13px}
+@media(max-width:720px){.span-8,.span-4,.span-6{grid-column:span 12}.app{padding:12px 10px 30px}.panel{padding:14px}.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.checks{grid-template-columns:1fr}.pill{display:none}}
+
+.room-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.room-extra-card{background:#170e25;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.room-extra-card .field{margin-bottom:0}.room-extra-card .row{align-items:center}
+@media(max-width:720px){.room-extras{grid-template-columns:1fr}}
+.room-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:14px}
+.room-stage{background:linear-gradient(180deg,#21143a,#120c20);border:1px solid var(--line);border-radius:18px;padding:10px;overflow:hidden}
+#roomCanvas{display:block;width:100%;height:auto;touch-action:none;border-radius:12px;background:linear-gradient(180deg,#30204b,#21152f)}
+.room-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.room-tools .btn{flex:1}
+.inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item-card{border:1px solid var(--line);background:#170e25;border-radius:14px;padding:10px;text-align:center;color:var(--text);min-width:0}
+.item-card.selected{border-color:var(--lilac);box-shadow:0 0 0 2px #a77aff33}
+.item-card.locked{opacity:.55}
+.item-emoji{font-size:30px;display:block;margin-bottom:4px}
+.item-card small{display:block;color:var(--muted);font-size:11px}
+.cat-tabs{display:flex;gap:6px;overflow:auto;margin:10px 0}
+.cat-tabs button{white-space:nowrap;background:#25183a;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:12px}
+.cat-tabs button.active{background:var(--violet);color:#fff}
+.room-hint{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:720px){.room-layout{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">🪐</div><div><h1>FINAL EXAMINATION 2027</h1><div class="sub">لوحة القيادة الدراسية • Cobalt Violet</div></div></div>
+ <div class="pill" id="todayPill">اليوم</div>
+</header>
+<nav id="nav">
+ <button class="active" data-tab="home">الرئيسية</button><button data-tab="calendar">التقويم</button><button data-tab="timer">المؤقت</button><button data-tab="room">غرفتي</button><button data-tab="rewards">المكافآت</button><button data-tab="stats">الإحصائيات</button><button data-tab="log">سجل الالتزام</button><button data-tab="settings">الإعدادات</button>
+</nav>
+
+<section id="home" class="tab active">
+ <div class="grid">
+  <div class="panel span-8">
+   <div class="row"><div><h2>إنجاز اليوم</h2><div class="muted" id="dateLabel"></div></div><span class="badge">🎯 الهدف: 100 نقطة</span></div>
+   <div class="row" style="align-items:end"><div class="big" id="totalScore">0 <span class="muted">/ 100</span></div><div class="muted" id="doneSubjects">0 من 4 مواد مكتملة</div></div>
+   <div class="progress"><i id="totalBar" style="width:0%"></i></div>
+   <div id="subjects"></div>
+   <div class="field"><label for="dailyNotes">ملاحظات اليوم وخطة الغد</label><textarea id="dailyNotes" placeholder="ما الذي أتقنتِه؟ وما الذي يحتاج إلى مراجعة؟"></textarea></div>
+   <div class="actions"><button class="btn" id="saveDay">حفظ اليوم الآن</button><button class="btn secondary" id="resetDay">إعادة ضبط علامات اليوم</button></div>
+   <p class="muted">كل مادة = 25 نقطة: فهم، حفظ، تدريبات، مراجعة، اختبار ذاتي (5 نقاط لكل معيار). النقاط تقيس الإنجاز، لا قيمة الشخص.</p>
+  </div>
+  <div class="panel span-4">
+   <h2>ملخص الالتزام</h2>
+   <div class="stat"><span class="muted">رصيد الالتزام</span><b id="discipline">100 / 100</b><div class="muted">منفصل عن نقاط الدراسة</div></div>
+   <div class="stat" style="margin-top:10px"><span class="muted">أيام مكتملة</span><b id="completedDays">0</b></div>
+   <div class="stat" style="margin-top:10px"><span class="muted">الشارات المكتسبة</span><b id="badgeCount">0</b></div>
+   <p class="muted">المثابرة أهم من الكمال. يمكنك التعافي من يوم صعب والبدء من جديد.</p>
+  </div>
+ </div>
+</section>
+
+<section id="calendar" class="tab">
+ <div class="grid">
+  <div class="panel span-6"><h2>إضافة موعد أو اختبار</h2>
+   <div class="field"><label>عنوان الموعد</label><input id="eventTitle" placeholder="مثلاً: اختبار الرياضيات"></div>
+   <div class="field"><label>التاريخ</label><input id="eventDate" type="date"></div>
+   <div class="field"><label>النوع</label><select id="eventType"><option>اختبار</option><option>واجب</option><option>مراجعة</option><option>موعد مهم</option></select></div>
+   <button class="btn" id="addEvent">إضافة إلى التقويم</button>
+  </div>
+  <div class="panel span-6"><h2>المواعيد القادمة</h2><div id="eventsList" class="muted">لا توجد مواعيد بعد.</div></div>
+ </div>
+</section>
+
+<section id="timer" class="tab">
+ <div class="panel timer">
+  <h2>مؤقت جلسات الدراسة</h2><div class="muted">اختاري جلسة تركيز، وخذي استراحة بين الجلسات.</div>
+  <div class="timer-ring"><div><div class="clock" id="clock">25:00</div><div class="muted" id="timerMode">جلسة تركيز</div></div></div>
+  <div class="actions" style="justify-content:center"><button class="btn" id="startTimer">ابدئي</button><button class="btn secondary" id="pauseTimer">إيقاف مؤقت</button><button class="btn secondary" id="resetTimer">إعادة</button></div>
+  <div class="actions" style="justify-content:center"><button class="btn secondary preset" data-min="25" data-mode="جلسة تركيز">25 دقيقة تركيز</button><button class="btn secondary preset" data-min="5" data-mode="استراحة قصيرة">5 دقائق راحة</button><button class="btn secondary preset" data-min="15" data-mode="استراحة طويلة">15 دقيقة راحة</button></div>
+  <p class="muted" id="timerMessage">المؤقت يعمل ما دامت الصفحة مفتوحة.</p>
+ </div>
+</section>
+
+
+<section id="room" class="tab">
+ <div class="panel">
+  <div class="row"><div><h2>غرفتي الدراسية 🪴</h2><div class="muted">رتّبي مساحتك، وافتحي قطعاً جديدة مع جلسات التركيز.</div></div><span class="badge" id="focusCountBadge">⏳ 0 جلسة تركيز</span></div>
+  <div class="room-layout">
+   <div class="room-stage">
+    <canvas id="roomCanvas" width="720" height="500" aria-label="الغرفة الافتراضية"></canvas>
+    <div class="room-tools">
+     <button class="btn secondary" id="rotateRoomItem">↻ تدوير 90°</button>
+     <button class="btn secondary" id="cancelRoomItem">إلغاء المعاينة</button>
+     <button class="btn" id="confirmRoomItem">تأكيد الإضافة</button>
+    </div>
+    <div class="room-hint" id="roomHint">اختاري قطعة من المخزون ثم المسِي مكاناً مناسباً داخل الغرفة لمعاينتها.</div>
+    <div class="room-extras">
+     <div class="room-extra-card"><div class="row"><b>🐱 رفيقتك في الغرفة</b><span class="badge" id="catMood">القطة تتجول</span></div><p class="muted">قطة صغيرة تتحرك بهدوء داخل الغرفة.</p></div>
+     <div class="room-extra-card"><b>🌦️ الطقس الآن</b><div class="row" style="margin-top:7px"><span id="weatherNow">لم يتم تحميل الطقس بعد</span><button class="btn secondary small" id="weatherRefresh">تحديث</button></div><div class="field"><label for="weatherCity">أو اكتبي اسم المدينة</label><div class="row"><input id="weatherCity" placeholder="مثلاً: طرابلس"><button class="btn small" id="weatherCityGo">عرض</button></div></div></div>
+     <div class="room-extra-card"><b>🌗 إضاءة الغرفة</b><select id="roomLighting"><option value="auto">تلقائية حسب الوقت</option><option value="day">نهارية</option><option value="night">ليلية</option></select><p class="muted" id="roomTimeLabel">تتغير الإضاءة تلقائياً مع الوقت.</p></div>
+     <div class="room-extra-card"><b>🔉 أصوات أجواء اختيارية</b><div class="row" style="margin-top:7px"><select id="ambienceType"><option value="breeze">نسيم هادئ</option><option value="rain">مطر خفيف</option></select><button class="btn secondary small" id="ambienceToggle">تشغيل الصوت</button></div><p class="muted">أصوات بيئية مولّدة داخل التطبيق، وليست موسيقى. لا تعمل إلا عند تشغيلها يدوياً.</p></div>
+    </div>
+   </div>
+   <div class="panel" style="margin:0;padding:13px">
+    <div class="row"><h2 style="margin:0">المخزون والمتجر</h2><span class="badge">مجاني بالإنجاز</span></div>
+    <div class="cat-tabs" id="roomCategories">
+     <button class="active" data-cat="الكل">الكل</button><button data-cat="أثاث">أثاث</button><button data-cat="إضاءة">إضاءة</button><button data-cat="نباتات">نباتات</button><button data-cat="ديكور">ديكور</button>
+    </div>
+    <div class="inventory" id="roomInventory"></div>
+    <p class="room-hint">العناصر المقفلة تُفتح تلقائياً بعد إكمال جلسات التركيز. العناصر الموضوعة محفوظة محلياً على جهازك.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rewards" class="tab">
+ <div class="panel"><h2>المكافآت والشارات 🏆</h2><p class="muted">المكافآت وسيلة للاحتفال بالتقدم، وليست شرطاً للراحة الأساسية.</p>
+ <div id="badges"></div>
+ <h3 style="margin-top:18px">أفكار مكافآتك</h3><div class="grid">
+ <div class="stat span-4">🎨 وقت للرسم</div><div class="stat span-4">🌷 نشاط تحبينه</div><div class="stat span-4">🎁 هدية صغيرة</div>
+ <div class="stat span-4">🚶 نزهة مناسبة</div><div class="stat span-4">📚 أدوات دراسة جديدة</div><div class="stat span-4">☕ وقت هادئ للراحة</div></div>
+ </div>
+</section>
+
+<section id="stats" class="tab">
+ <div class="panel"><h2>الإحصائيات وتحليل نقاط الضعف</h2><div class="grid" id="statsCards"></div><h3 style="margin-top:18px">المعايير التي تحتاج إلى اهتمام</h3><div id="weakness"></div><p class="muted">يعرض التحليل المعايير الأقل إنجازاً وفق العلامات المسجلة، ولا يصدر حكماً على مستواك.</p></div>
+</section>
+
+<section id="log" class="tab">
+ <div class="grid">
+  <div class="panel span-6"><h2>تسجيل مخالفة أو عائق</h2>
+   <div class="field"><label>ما الذي حدث؟</label><input id="violationText" placeholder="مثلاً: تصفح الهاتف أثناء المذاكرة"></div>
+   <div class="field"><label>السبب أو المحفز</label><input id="violationCause" placeholder="مثلاً: إشعار أو ملل"></div>
+   <div class="field"><label>خطوة عملية للمرة القادمة</label><textarea id="violationPlan" placeholder="مثلاً: وضع الهاتف بعيداً خلال الجلسة"></textarea></div>
+   <button class="btn" id="addViolation">تسجيل الملاحظة</button>
+  </div>
+  <div class="panel span-6"><h2>سجل الملاحظات</h2><div id="violationList" class="muted">لا توجد سجلات.</div></div>
+ </div>
+ <div class="panel"><h2>رصيد الالتزام</h2><div class="big" id="disciplineBig">100 / 100</div><p class="muted">يمكن تسجيل مخالفة بخصم 5 نقاط من رصيد الالتزام فقط. نقاط الدراسة لا تتأثر. الرصيد لا ينخفض عن صفر، ويمكن استعادته بالالتزام والاستمرار.</p><button class="btn secondary" id="restoreDiscipline">إعادة رصيد الالتزام إلى 100</button></div>
+</section>
+
+<section id="settings" class="tab">
+ <div class="panel"><h2>الإعدادات والنسخ الاحتياطي</h2>
+  <div class="field"><label>أسماء المواد الأربع</label><input id="s1"><input id="s2"><input id="s3"><input id="s4"></div>
+  <button class="btn" id="saveSettings">حفظ أسماء المواد</button>
+  <div class="actions"><button class="btn secondary" id="exportData">تصدير نسخة احتياطية</button><label class="btn secondary" for="importFile">استيراد نسخة</label><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  <p class="muted">تُحفظ بياناتك تلقائياً على هذا الجهاز والمتصفح. امسحي بيانات المتصفح أو تغيير الجهاز قد يؤدي إلى فقدانها؛ استخدمي النسخ الاحتياطي بانتظام.</p>
+  <p class="muted">لإضافة التطبيق إلى الشاشة الرئيسية، افتحي النسخة المنشورة عبر رابط HTTPS في Chrome ثم اختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</p>
+ </div>
+</section>
+<footer>صُمم لآلاء 💜 • التقدم المستمر أهم من اليوم المثالي</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='alaa_final_exam_2027_v1';
+const criteria=['فهم الدرس','حفظ المعلومات','حل التدريبات','مراجعة الدرس','اختبار ذاتي'];
+const defaults={subjects:['الرياضيات','اللغة العربية','اللغة الإنجليزية','المادة الرابعة'],days:{},events:[],violations:[],discipline:100,focusSessions:0,roomItems:[],roomPrefs:{lighting:'auto'},created:new Date().toISOString()};
+let data=load(); data.focusSessions=Number(data.focusSessions||0); data.roomItems=Array.isArray(data.roomItems)?data.roomItems:[];
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+let current=today();
+function dayRecord(date=current){if(!data.days[date])data.days[date]={checks:Array.from({length:4},()=>[false,false,false,false,false]),notes:''};let r=data.days[date];if(!r.checks||r.checks.length!==4)r.checks=Array.from({length:4},()=>[false,false,false,false,false]);return r}
+function scoreFor(r){return r.checks.flat().filter(Boolean).length*5}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)}
+function renderHome(){
+ let r=dayRecord();document.getElementById('dateLabel').textContent=new Date(current+'T12:00:00').toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ let score=scoreFor(r),done=r.checks.filter(a=>a.every(Boolean)).length;
+ document.getElementById('totalScore').innerHTML=`${score} <span class="muted">/ 100</span>`;document.getElementById('totalBar').style.width=score+'%';document.getElementById('doneSubjects').textContent=`${done} من 4 مواد مكتملة`;
+ document.getElementById('subjects').innerHTML=data.subjects.map((s,i)=>{let n=r.checks[i].filter(Boolean).length*5;return `<div class="subject"><div class="subject-head"><strong>${esc(s||'مادة '+(i+1))}</strong><span class="score">${n}/25</span></div><div class="progress"><i style="width:${n*4}%"></i></div><div class="checks">${criteria.map((c,j)=>`<label class="check"><input type="checkbox" data-i="${i}" data-j="${j}" ${r.checks[i][j]?'checked':''}>${c} <span class="muted">5</span></label>`).join('')}</div></div>`}).join('');
+ document.querySelectorAll('#subjects input').forEach(el=>el.addEventListener('change',e=>{let i=+e.target.dataset.i,j=+e.target.dataset.j;dayRecord().checks[i][j]=e.target.checked;persist();renderHome();renderSummary()}));
+ document.getElementById('dailyNotes').value=r.notes||'';
+ document.getElementById('dailyNotes').oninput=e=>{dayRecord().notes=e.target.value;persist()};
+ renderSummary();
+}
+function renderSummary(){
+ let all=Object.values(data.days),complete=all.filter(r=>scoreFor(r)===100).length;
+ document.getElementById('discipline').textContent=data.discipline+' / 100';document.getElementById('disciplineBig').textContent=data.discipline+' / 100';document.getElementById('completedDays').textContent=complete;document.getElementById('badgeCount').textContent=earnedBadges().length;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('todayPill').textContent=new Date().toLocaleDateString('ar',{day:'numeric',month:'short'});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='room'){roomRenderInventory();drawRoom()}if(b.dataset.tab==='stats')renderStats();if(b.dataset.tab==='calendar')renderEvents();if(b.dataset.tab==='rewards')renderBadges();if(b.dataset.tab==='log')renderViolations()});
+document.getElementById('saveDay').onclick=()=>{persist();showToast('تم حفظ إنجاز اليوم 💜')};
+document.getElementById('resetDay').onclick=()=>{if(confirm('إعادة ضبط علامات هذا اليوم فقط؟')){dayRecord().checks=Array.from({length:4},()=>[false,false,false,false,false]);persist();renderHome();showToast('تمت إعادة ضبط علامات اليوم')}};
+document.getElementById('dailyNotes').value=dayRecord().notes||'';
+function renderEvents(){let list=[...data.events].sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('eventsList').innerHTML=list.length?list.map((e,i)=>`<div class="event"><div><b>${esc(e.title)}</b><div class="muted">${esc(e.date)} • ${esc(e.type)}</div></div><button class="btn danger small" data-del="${i}">حذف</button></div>`).join(''):'لا توجد مواعيد بعد.';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{data.events.splice(+b.dataset.del,1);persist();renderEvents()})}
+document.getElementById('eventDate').value=today();
+document.getElementById('addEvent').onclick=()=>{let title=document.getElementById('eventTitle').value.trim(),date=document.getElementById('eventDate').value,type=document.getElementById('eventType').value;if(!title||!date)return showToast('أدخلي العنوان والتاريخ');data.events.push({title,date,type});persist();document.getElementById('eventTitle').value='';renderEvents();showToast('تمت إضافة الموعد')};
+let timerSeconds=1500,timerRemain=1500,timerInterval=null,timerMode='جلسة تركيز';
+function paintTimer(){let m=Math.floor(timerRemain/60),s=timerRemain%60;document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;document.getElementById('timerMode').textContent=timerMode}
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=+b.dataset.min*60;timerRemain=timerSeconds;timerMode=b.dataset.mode;paintTimer()});
+document.getElementById('startTimer').onclick=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerRemain--;paintTimer();if(timerRemain<=0){clearInterval(timerInterval);timerInterval=null;if(timerMode==='جلسة تركيز'){data.focusSessions=(data.focusSessions||0)+1;persist();roomRenderInventory();}document.getElementById('timerMessage').textContent='انتهت الجلسة. خذي استراحة مناسبة 🌷';showToast('انتهى الوقت! أحسنتِ')}},1000)};
+document.getElementById('pauseTimer').onclick=()=>{clearInterval(timerInterval);timerInterval=null};
+document.getElementById('resetTimer').onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerRemain=timerSeconds;paintTimer()};
+function earnedBadges(){let days=Object.entries(data.days),out=[];if(days.some(([d,r])=>scoreFor(r)===100))out.push(['💯','إنجاز كامل','إكمال 100 نقطة في يوم']);if(days.filter(([d,r])=>scoreFor(r)>=50).length>=5)out.push(['📚','خمسة أيام مثمرة','تحقيق 50 نقطة أو أكثر في خمسة أيام']);if(data.events.length>=3)out.push(['🗓️','مخططة بارعة','إضافة ثلاثة مواعيد']);if(days.some(([d,r])=>r.checks.every(a=>a.every(Boolean))))out.push(['🌟','أربع مواد','إكمال المواد الأربع في يوم']);return out}
+function renderBadges(){let earned=earnedBadges();document.getElementById('badges').innerHTML=earned.length?earned.map(b=>`<span class="badge">${b[0]} ${b[1]}</span>`).join(''):'<p class="muted">ابدئي بتسجيل إنجازاتك لتظهري هنا الشارات التي حصلتِ عليها.</p>'}
+function renderStats(){let days=Object.values(data.days),scores=days.map(scoreFor),avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;document.getElementById('statsCards').innerHTML=`<div class="stat span-4"><span class="muted">متوسط النقاط</span><b>${avg}/100</b></div><div class="stat span-4"><span class="muted">أيام مسجلة</span><b>${days.length}</b></div><div class="stat span-4"><span class="muted">أيام كاملة</span><b>${scores.filter(x=>x===100).length}</b></div>`;
+ let counts=Array(5).fill(0),total=Array(5).fill(0);days.forEach(r=>r.checks.forEach(a=>a.forEach((v,j)=>{total[j]++;if(v)counts[j]++})));let ranked=criteria.map((c,j)=>({c,p:total[j]?Math.round(counts[j]/total[j]*100):0})).sort((a,b)=>a.p-b.p);document.getElementById('weakness').innerHTML=ranked.map(x=>`<div class="row" style="margin:10px 0"><span>${x.c}</span><b>${x.p}%</b></div><div class="progress"><i style="width:${x.p}%"></i></div>`).join('')}
+document.getElementById('addViolation').onclick=()=>{let text=document.getElementById('violationText').value.trim();if(!text)return showToast('اكتبي الملاحظة أولاً');let cause=document.getElementById('violationCause').value.trim(),plan=document.getElementById('violationPlan').value.trim();data.violations.unshift({text,cause,plan,date:today()});data.discipline=Math.max(0,data.discipline-5);persist();['violationText','violationCause','violationPlan'].forEach(id=>document.getElementById(id).value='');renderViolations();renderSummary();showToast('سُجلت الملاحظة، ونقاط الدراسة لم تتأثر')};
+function renderViolations(){document.getElementById('violationList').innerHTML=data.violations.length?data.violations.map(v=>`<div class="subject"><b>${esc(v.text)}</b><div class="muted">${esc(v.date)} ${v.cause?' • السبب: '+esc(v.cause):''}</div><div>${esc(v.plan||'لم تُحدد خطوة بعد')}</div></div>`).join(''):'لا توجد سجلات.'}
+document.getElementById('restoreDiscipline').onclick=()=>{data.discipline=100;persist();renderSummary();showToast('تم تجديد رصيد الالتزام')};
+['s1','s2','s3','s4'].forEach((id,i)=>document.getElementById(id).value=data.subjects[i]);
+document.getElementById('saveSettings').onclick=()=>{data.subjects=['s1','s2','s3','s4'].map(id=>document.getElementById(id).value.trim());persist();renderHome();showToast('تم حفظ أسماء المواد')};
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alaa-study-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.subjects||!obj.days)throw Error();data={...defaults,...obj};persist();location.reload()}catch(err){showToast('ملف النسخة الاحتياطية غير صالح')}};
+
+// Virtual study room: original 2.5D isometric-style room with grid snapping.
+const roomCatalog=[
+ {id:'desk',name:'مكتب الدراسة',emoji:'🪑',cat:'أثاث',surface:'floor',w:2,h:1,unlock:0},
+ {id:'chair',name:'كرسي بنفسجي',emoji:'💺',cat:'أثاث',surface:'floor',w:1,h:1,unlock:0},
+ {id:'bookshelf',name:'مكتبة الكتب',emoji:'📚',cat:'أثاث',surface:'floor',w:1,h:1,unlock:1},
+ {id:'sofa',name:'أريكة مريحة',emoji:'🛋️',cat:'أثاث',surface:'floor',w:2,h:1,unlock:3},
+ {id:'lamp',name:'مصباح نجمي',emoji:'💡',cat:'إضاءة',surface:'floor',w:1,h:1,unlock:1},
+ {id:'lantern',name:'فانوس قمري',emoji:'🏮',cat:'إضاءة',surface:'floor',w:1,h:1,unlock:4},
+ {id:'plant',name:'نبتة صغيرة',emoji:'🪴',cat:'نباتات',surface:'floor',w:1,h:1,unlock:0},
+ {id:'flower',name:'أصيص زهور',emoji:'🌷',cat:'نباتات',surface:'floor',w:1,h:1,unlock:2},
+ {id:'wallstar',name:'نجمة جدارية',emoji:'⭐',cat:'ديكور',surface:'wall',w:1,h:1,unlock:2},
+ {id:'clock',name:'ساعة جدارية',emoji:'🕰️',cat:'ديكور',surface:'wall',w:1,h:1,unlock:3},
+ {id:'trophy',name:'كأس الإنجاز',emoji:'🏆',cat:'ديكور',surface:'table',w:1,h:1,unlock:5},
+ {id:'books',name:'كومة كتب',emoji:'📖',cat:'ديكور',surface:'table',w:1,h:1,unlock:2},
+ {id:'bunny',name:'دمية أرنب',emoji:'🐰',cat:'ديكور',surface:'floor',w:1,h:1,unlock:6},
+ {id:'cat',name:'قطة ناعسة',emoji:'🐱',cat:'ديكور',surface:'floor',w:1,h:1,unlock:8}
+];
+let roomCategory='الكل',roomSelected=null,roomPreview=null,roomRotation=0,roomValid=false;
+const roomCanvas=document.getElementById('roomCanvas'),roomCtx=roomCanvas.getContext('2d');
+const ROOM_W=8,ROOM_H=6,ISO_X=37,ISO_Y=19,ROOM_ORIGIN={x:360,y:235};
+function roomPoint(x,y){return {x:ROOM_ORIGIN.x+(x-y)*ISO_X,y:ROOM_ORIGIN.y+(x+y)*ISO_Y};}
+function roomPolygon(points,fill,stroke){roomCtx.beginPath();points.forEach((p,i)=>i?roomCtx.lineTo(p.x,p.y):roomCtx.moveTo(p.x,p.y));roomCtx.closePath();roomCtx.fillStyle=fill;roomCtx.fill();if(stroke){roomCtx.strokeStyle=stroke;roomCtx.stroke();}}
+function drawRoom(){
+ if(!roomCanvas)return;
+ const c=roomCtx;c.clearRect(0,0,720,500);
+ // walls and isometric floor
+ roomPolygon([{x:64,y:220},{x:360,y:65},{x:656,y:220},{x:360,y:375}],lighting==='night'?'#252044':'#47315f','#8e6ab8');
+ roomPolygon([{x:64,y:220},{x:360,y:375},{x:360,y:455},{x:64,y:300}],lighting==='night'?'#17152e':'#281a3d','#735293');
+ roomPolygon([{x:360,y:375},{x:656,y:220},{x:656,y:300},{x:360,y:455}],lighting==='night'?'#211b3c':'#35234d','#735293');
+ roomPolygon([{x:64,y:220},{x:360,y:375},{x:656,y:220},{x:360,y:65}],lighting==='night'?'#38305d':'#6b4c85','#b998dc');
+ // grid
+ c.save();c.lineWidth=1;c.strokeStyle='rgba(232,211,255,.25)';
+ for(let x=0;x<=ROOM_W;x++){let a=roomPoint(x,0),b=roomPoint(x,ROOM_H);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
+ for(let y=0;y<=ROOM_H;y++){let a=roomPoint(0,y),b=roomPoint(ROOM_W,y);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
+ c.restore();
+ // window and rug
+ c.fillStyle='#b8a2e8';c.fillRect(430,105,115,65);c.strokeStyle='#e7d8ff';c.lineWidth=4;c.strokeRect(430,105,115,65);c.beginPath();c.moveTo(487,105);c.lineTo(487,170);c.moveTo(430,137);c.lineTo(545,137);c.stroke();
+ roomPolygon([{x:235,y:325},{x:360,y:260},{x:485,y:325},{x:360,y:392}],'rgba(192,157,255,.36)','#d3b8ff');
+ // placed items, sorted by depth
+ [...data.roomItems].sort((a,b)=>(a.y+a.x)-(b.y+b.x)).forEach(item=>drawRoomItem(item,false));
+ if(roomPreview)drawRoomItem(roomPreview,true);
+}
+function drawRoomItem(item,preview){
+ const def=roomCatalog.find(x=>x.id===item.id);if(!def)return;
+ let p=roomPoint(item.x+def.w/2,item.y+def.h/2);
+ if(def.surface==='wall')p={x:p.x,y:Math.max(95,p.y-115)};
+ if(def.surface==='table')p={x:p.x,y:p.y-44};
+ roomCtx.save();roomCtx.globalAlpha=preview?.62:1;
+ if(preview){roomCtx.beginPath();roomCtx.ellipse(p.x,p.y+17,35,16,0,0,Math.PI*2);roomCtx.fillStyle=roomValid?'rgba(75,230,145,.4)':'rgba(255,85,110,.4)';roomCtx.fill();roomCtx.strokeStyle=roomValid?'#62f2a0':'#ff657f';roomCtx.lineWidth=4;roomCtx.stroke();}
+ roomCtx.font='42px system-ui';roomCtx.textAlign='center';roomCtx.textBaseline='middle';roomCtx.fillText(def.emoji,p.x,p.y);
+ if(item.rotation%180!==0){roomCtx.font='12px system-ui';roomCtx.fillStyle='#fff';roomCtx.fillText('↻',p.x+23,p.y-22);}
+ roomCtx.restore();
+}
+function roomCanPlace(def,x,y,rotation,supportId=null){
+ let w=rotation%180===0?def.w:def.h,h=rotation%180===0?def.h:def.w;
+ if(x<0||y<0||x+w>ROOM_W||y+h>ROOM_H)return false;
+ if(def.surface==='wall' && y!==0)return false;
+ if(def.surface==='table'){
+   let support=data.roomItems.find(it=>it.id==='desk'&&x>=it.x&&x+w<=it.x+2&&y>=it.y&&y+h<=it.y+1);
+   if(!support)return false;
+   supportId=support.uid;
+ }
+ for(const it of data.roomItems){
+   if(it.uid===supportId)continue;
+   const other=roomCatalog.find(z=>z.id===it.id);if(!other||other.surface!==def.surface)continue;
+   let ow=it.rotation%180===0?other.w:other.h,oh=it.rotation%180===0?other.h:other.w;
+   if(x<it.x+ow&&x+w>it.x&&y<it.y+oh&&y+h>it.y)return false;
+ }
+ return true;
+}
+function roomRenderInventory(){
+ let list=roomCatalog.filter(d=>roomCategory==='الكل'||d.cat===roomCategory);
+ document.getElementById('roomInventory').innerHTML=list.map(d=>{
+   let unlocked=data.focusSessions>=d.unlock;
+   return `<button class="item-card ${!unlocked?'locked':''} ${roomSelected===d.id?'selected':''}" data-item="${d.id}" ${unlocked?'':'disabled'}><span class="item-emoji">${unlocked?d.emoji:'🔒'}</span><b>${d.name}</b><small>${unlocked?'متاح للإضافة':`يفتح بعد ${d.unlock} جلسات تركيز`}</small></button>`;
+ }).join('');
+ document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{roomSelected=b.dataset.item;roomRotation=0;roomPreview=null;roomRenderInventory();document.getElementById('roomHint').textContent='المعاينة جاهزة: المسِي نقطة على أرضية الغرفة لتحريك القطعة إلى أقرب خانة.';});
+ document.getElementById('focusCountBadge').textContent=`⏳ ${data.focusSessions} جلسة تركيز`;
+}
+function canvasGridFromPointer(ev){
+ const rect=roomCanvas.getBoundingClientRect(),px=(ev.clientX-rect.left)*720/rect.width,py=(ev.clientY-rect.top)*500/rect.height;
+ // inverse isometric projection
+ let dx=(px-ROOM_ORIGIN.x)/ISO_X,dy=(py-ROOM_ORIGIN.y)/ISO_Y;
+ return {x:Math.round((dx+dy)/2),y:Math.round((dy-dx)/2)};
+}
+roomCanvas.addEventListener('pointermove',ev=>{
+ if(!roomSelected)return;let def=roomCatalog.find(d=>d.id===roomSelected),g=canvasGridFromPointer(ev);
+ let x=Math.max(0,Math.min(ROOM_W-1,g.x)),y=Math.max(0,Math.min(ROOM_H-1,g.y));
+ roomValid=roomCanPlace(def,x,y,roomRotation);
+ roomPreview={id:def.id,x,y,rotation:roomRotation,uid:'preview'};
+ drawRoom();
+});
+roomCanvas.addEventListener('pointerdown',ev=>{
+ if(!roomSelected)return;let def=roomCatalog.find(d=>d.id===roomSelected),g=canvasGridFromPointer(ev);
+ let x=Math.max(0,Math.min(ROOM_W-1,g.x)),y=Math.max(0,Math.min(ROOM_H-1,g.y));
+ roomValid=roomCanPlace(def,x,y,roomRotation);
+ roomPreview={id:def.id,x,y,rotation:roomRotation,uid:'preview'};
+ document.getElementById('roomHint').textContent=roomValid?'المكان مناسب! أضيء باللون الأخضر. اضغطي تأكيد للتثبيت.':'هذا المكان محجوز أو غير مناسب لهذا النوع. جرّبي مكاناً آخر.';
+ drawRoom();
+});
+document.getElementById('rotateRoomItem').onclick=()=>{if(!roomSelected)return;roomRotation=(roomRotation+90)%360;if(roomPreview){let d=roomCatalog.find(z=>z.id===roomSelected);roomValid=roomCanPlace(d,roomPreview.x,roomPreview.y,roomRotation);roomPreview.rotation=roomRotation;}drawRoom();};
+document.getElementById('cancelRoomItem').onclick=()=>{roomSelected=null;roomPreview=null;roomValid=false;roomRenderInventory();drawRoom();document.getElementById('roomHint').textContent='تم إلغاء المعاينة.'};
+document.getElementById('confirmRoomItem').onclick=()=>{
+ if(!roomSelected||!roomPreview)return showToast('اختاري قطعة وحددي مكانها أولاً');
+ let def=roomCatalog.find(d=>d.id===roomSelected);
+ roomValid=roomCanPlace(def,roomPreview.x,roomPreview.y,roomRotation);
+ if(!roomValid){document.getElementById('roomHint').textContent='لا يمكن تثبيت القطعة هنا. اختاري مساحة خضراء.';drawRoom();return;}
+ data.roomItems.push({uid:'r'+Date.now()+Math.random().toString(16).slice(2),id:roomSelected,x:roomPreview.x,y:roomPreview.y,rotation:roomRotation});
+ persist();roomSelected=null;roomPreview=null;roomRotation=0;roomRenderInventory();drawRoom();showToast('تمت إضافة القطعة إلى غرفتك 💜');
+};
+document.querySelectorAll('#roomCategories button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#roomCategories button').forEach(x=>x.classList.toggle('active',x===b));roomCategory=b.dataset.cat;roomRenderInventory()});
+
+
+// Room ambience: lighting, live weather, animated companion and optional generated environmental sound.
+function getRoomLighting(){
+ const mode=document.getElementById('roomLighting')?.value||data.roomPrefs?.lighting||'auto';
+ if(mode!=='auto')return mode;
+ const h=new Date().getHours();return h>=19||h<6?'night':'day';
+}
+function syncRoomLighting(){
+ const mode=document.getElementById('roomLighting')?.value||'auto';
+ const label=mode==='auto'?(getRoomLighting()==='night'?'إضاءة ليلية تلقائية':'إضاءة نهارية تلقائية'):(mode==='night'?'الإضاءة الليلية مفعّلة':'الإضاءة النهارية مفعّلة');
+ document.getElementById('roomTimeLabel').textContent=label;drawRoom();
+}
+document.getElementById('roomLighting').value=data.roomPrefs?.lighting||'auto';
+document.getElementById('roomLighting').addEventListener('change',e=>{data.roomPrefs={...(data.roomPrefs||{}),lighting:e.target.value};persist();syncRoomLighting();});
+setInterval(()=>{if(document.getElementById('room').classList.contains('active')&&(document.getElementById('roomLighting').value==='auto'))syncRoomLighting();},60000);
+setInterval(()=>{if(document.getElementById('room').classList.contains('active'))drawRoom();},180);
+const weatherEl=document.getElementById('weatherNow');
+function weatherDescription(code){
+ if(code===0)return 'سماء صافية ☀️';if([1,2].includes(code))return 'غائم جزئياً 🌤️';if(code===3)return 'غائم ☁️';
+ if([45,48].includes(code))return 'ضباب 🌫️';if([51,53,55,61,63,65,80,81,82].includes(code))return 'أمطار 🌧️';
+ if([71,73,75,77,85,86].includes(code))return 'ثلوج ❄️';if([95,96,99].includes(code))return 'عواصف رعدية ⛈️';return 'حالة جوية متغيرة';
+}
+async function loadWeather(lat,lon,label){
+ weatherEl.textContent='جارٍ تحميل الطقس…';
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&timezone=auto`;
+  const r=await fetch(u);if(!r.ok)throw new Error('weather');const j=await r.json(),w=j.current;
+  weatherEl.textContent=`${label||'موقعك'} · ${Math.round(w.temperature_2m)}°C · ${weatherDescription(w.weather_code)}`;
+ }catch(e){weatherEl.textContent='تعذر جلب الطقس. تحققي من الاتصال وحاولي مجدداً.';}
+}
+function refreshWeather(){
+ if(!navigator.geolocation){weatherEl.textContent='الموقع الجغرافي غير مدعوم؛ اكتبي اسم المدينة.';return;}
+ weatherEl.textContent='بانتظار إذن الموقع…';
+ navigator.geolocation.getCurrentPosition(pos=>loadWeather(pos.coords.latitude,pos.coords.longitude,'موقعك'),()=>{weatherEl.textContent='لم يُسمح بالوصول للموقع. اكتبي اسم المدينة أدناه.';},{timeout:10000});
+}
+async function weatherByCity(){
+ const city=document.getElementById('weatherCity').value.trim();if(!city){weatherEl.textContent='اكتبي اسم المدينة أولاً.';return;}
+ weatherEl.textContent='جارٍ البحث عن المدينة…';
+ try{
+  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ar&format=json`);
+  const j=await r.json();if(!j.results?.length)throw new Error('notfound');
+  const p=j.results[0];await loadWeather(p.latitude,p.longitude,p.name+(p.country?`, ${p.country}`:''));
+ }catch(e){weatherEl.textContent='لم نعثر على المدينة. جرّبي كتابة الاسم بصورة أخرى.';}
+}
+document.getElementById('weatherRefresh').onclick=refreshWeather;
+document.getElementById('weatherCityGo').onclick=weatherByCity;
+let ambience={ctx:null,source:null,gain:null,filter:null,on:false};
+function stopAmbience(){
+ if(ambience.source){try{ambience.source.stop();}catch(e){}}
+ ambience.source=null;ambience.on=false;document.getElementById('ambienceToggle').textContent='تشغيل الصوت';
+}
+function startAmbience(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){showToast('الصوت غير مدعوم في هذا المتصفح');return;}
+ try{
+  const ctx=ambience.ctx||new Ctx();ambience.ctx=ctx;if(ctx.state==='suspended')ctx.resume();
+  const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),arr=buffer.getChannelData(0);
+  for(let i=0;i<arr.length;i++)arr[i]=(Math.random()*2-1);
+  const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;
+  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=document.getElementById('ambienceType').value==='rain'?950:380;
+  const gain=ctx.createGain();gain.gain.value=document.getElementById('ambienceType').value==='rain'?.045:.025;
+  src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();
+  ambience.source=src;ambience.gain=gain;ambience.filter=filter;ambience.on=true;
+  document.getElementById('ambienceToggle').textContent='إيقاف الصوت';
+ }catch(e){showToast('تعذر تشغيل الصوت في هذا المتصفح');}
+}
+document.getElementById('ambienceToggle').onclick=()=>ambience.on?stopAmbience():startAmbience();
+document.getElementById('ambienceType').onchange=()=>{if(ambience.on){stopAmbience();startAmbience();}};
+syncRoomLighting();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderHome();renderEvents();renderSummary();paintTimer();roomRenderInventory();drawRoom();
+</script>
+</body></html>
